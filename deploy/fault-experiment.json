@@ -1,0 +1,17 @@
+{
+  "window_seconds": 10,
+  "confirm_windows": 2,
+  "min_samples": 20,
+  "rps_per_pod": 5,
+  "delay_ms": 80,
+  "loss_percent": 100,
+  "lease_seconds": 100,
+  "repetitions": 3,
+  "fault_windows": 5,
+  "fault_score_offsets": [3, 4, 5],
+  "recovery_windows": 4,
+  "recovery_score_offsets": [3, 4],
+  "normal_windows": 3,
+  "normal_score_offsets": [2, 3],
+  "absolute_limits": {"connect_mean_ms": 20, "error_ratio": 0.1}
+}

@@ -1,0 +1,7 @@
+{
+  "purpose":"Validate execution, identical SQL and observability in additional environments before comparative measurements",
+  "jobs":[
+    {"name":"smoke-docker","environment":"docker","pods":1,"pg_cpu":1,"warm":"sql_all","rates":[20],"duration":30},
+    {"name":"smoke-linux","environment":"linux","pods":1,"pg_cpu":1,"warm":"sql_all","rates":[20],"duration":30}
+  ]
+}

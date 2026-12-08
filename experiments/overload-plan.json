@@ -1,0 +1,24 @@
+{
+  "pods": 10,
+  "repeats": 3,
+  "max_open": 4,
+  "max_idle_variants": [0, 4],
+  "rates_per_pod": [1, 3, 6, 10],
+  "step_seconds": 20,
+  "sample_seconds": 4,
+  "seed": 20261205,
+  "thresholds": {
+    "confirm_windows": 2,
+    "pool_wait_seconds_per_request": 0.02,
+    "acquire_seconds": 0.1,
+    "sql_roundtrip_seconds": 0.05,
+    "tcp_connect_ms": 20,
+    "tcp_error_fraction": 0.02,
+    "pg_cpu_cores": 0.75,
+    "pg_throttled_fraction": 0.1,
+    "pg_connection_fraction": 0.8,
+    "min_tcp_samples": 10
+  },
+  "evaluation": "Frozen before collection; warning does not consume HTTP status or future windows. First 503 is the outcome. Runs without 503 are censored, not successful predictions.",
+  "telemetry": "DBStats wait includes readiness traffic. Acquire includes pool and physical connection/auth. SQL roundtrip is not server-only execution. Active TCP comes from procfs, not eBPF."
+}

@@ -1,0 +1,11 @@
+{
+  "purpose":"Five independent repetitions of healthy -> overload -> original load, followed by quiet + SQL warm on the SAME application processes and database; no data reset during recovery.",
+  "health_definition":"Recovery passes only with >=60 consecutive 1s HTTP windows p95<200ms, no HTTP error or scheduler drop, no PostgreSQL restart during validation; queues and process counters assessed separately. Failure remains a result.",
+  "jobs":[
+    {"name":"history-0","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5,35,14.5],"step":120,"duration":360,"study":"hysteresis_recovery","repeat":0,"recovery":{"quiet_seconds":30,"warm":"sql_all","rate":14.5,"duration":120}},
+    {"name":"history-1","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5,35,14.5],"step":120,"duration":360,"study":"hysteresis_recovery","repeat":1,"recovery":{"quiet_seconds":30,"warm":"sql_all","rate":14.5,"duration":120}},
+    {"name":"history-2","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5,35,14.5],"step":120,"duration":360,"study":"hysteresis_recovery","repeat":2,"recovery":{"quiet_seconds":30,"warm":"sql_all","rate":14.5,"duration":120}},
+    {"name":"history-3","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5,35,14.5],"step":120,"duration":360,"study":"hysteresis_recovery","repeat":3,"recovery":{"quiet_seconds":30,"warm":"sql_all","rate":14.5,"duration":120}},
+    {"name":"history-4","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5,35,14.5],"step":120,"duration":360,"study":"hysteresis_recovery","repeat":4,"recovery":{"quiet_seconds":30,"warm":"sql_all","rate":14.5,"duration":120}}
+  ]
+}

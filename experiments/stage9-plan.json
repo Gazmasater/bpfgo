@@ -1,0 +1,23 @@
+{
+  "stage": 9,
+  "pods": 30,
+  "repeats": 3,
+  "placements": ["node", "pod"],
+  "seed": 20261215,
+  "max_open": 4,
+  "max_idle": 4,
+  "rate_per_pod": 10,
+  "duration_seconds": 60,
+  "start_delay_seconds": 8,
+  "drain_seconds": 4,
+  "sample_seconds": 4,
+  "workers_per_pod": 32,
+  "restart_each_case": true,
+  "monitor_image": "bpfgo:stage9",
+  "driver_image": "bpfgo-faultload:stage9",
+  "primary": "Compare unchanged global telemetry-health validity with the same driver binary in node cgroup versus Kubernetes Pod; no loss counter is ignored or filtered.",
+  "quality_target": "At least 95% reliable windows for the Pod placement in this bounded laboratory series; this is a target, not a result.",
+  "windows": "Session includes startup delay and drain. Also report windows bracketed by successful client completions using conservative UTC-to-client-monotonic bounds.",
+  "controls": "Same instrumented API image, enabled idle pool, PostgreSQL, monitor, load rate, driver and detector thresholds. Fresh API Pods and fresh collector per case. Driver Pod has no CPU quota; its cgroup/network namespace and Kubernetes lifecycle differ from node exec.",
+  "limitations": "Single node; repeats share DB/cache/host. This tests measurement quality, not failure prediction or causal distinction between DB and node."
+}

@@ -1,0 +1,1 @@
+{"purpose":"Native execution validation with bounded readiness wait; prior failures retained as preparation failures","jobs":[{"name":"smoke-linux-3","environment":"linux","pods":1,"pg_cpu":1,"warm":"sql_all","rates":[20],"duration":30}]}

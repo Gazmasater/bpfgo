@@ -1,0 +1,58 @@
+{
+  "created_utc": "2026-12-06T03:29:02.936428+00:00",
+  "seed": 2026120605,
+  "purpose": "Automatic Ubuntu upgrades began at 03:09 UTC after all original holds. Add a contemporaneous default-resource reference in each platform before interpreting future lifetime/CPU controls. This does not replace any earlier result.",
+  "design": "Two environment blocks, random block order and random order within each pair. One pair per environment; exploratory, not replicated.",
+  "original_renewal_plan_sha256": "c9f07b1c3af378529b88f655561b0ce7ccd1f850ca5860ce80827ca464506242",
+  "jobs": [
+    {
+      "name": "renewal-docker-no-lifetime-1800",
+      "environment": "docker",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "lifetime": "0s",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "renewal_counterfactual"
+    },
+    {
+      "name": "post-maintenance-docker-default-1800",
+      "environment": "docker",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "post_maintenance_reference"
+    },
+    {
+      "name": "post-maintenance-kubernetes-default-1800",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "post_maintenance_reference"
+    },
+    {
+      "name": "renewal-kubernetes-cpu1-1800",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "renewal_counterfactual"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-12-06T03:02:25.390Z",
+  "purpose": "Exploratory one-factor 30-minute Docker control after observed late host IO pressure: helpers use log-driver none while docker start -a still saves the complete original stdout/stderr. Existing holds retain default json-file logging. Go, PostgreSQL, load, resources, SQL warm and lifetime remain as in hold-docker-1800. One additional run cannot isolate all changes in shared host state.",
+  "trigger_evidence": "hold-docker-1800 driver-state.json shows LogConfig.Type=json-file and no rotation options. Native helpers write their stdout once. During hold-kubernetes-1800 late IO pressure affected etcd, Windows disk queue reached 16, and Kubernetes API reads timed out at 20s. This motivates an observation-transport control; it is not proof of cause.",
+  "jobs": [
+    {"name":"io-docker-no-helper-log-1800","environment":"docker","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5],"duration":1800,"study":"measurement_io_control","helper_log_driver":"none"}
+  ]
+}

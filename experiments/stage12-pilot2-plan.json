@@ -1,0 +1,8 @@
+{
+  "purpose": "Mechanism discovery after a preparation-only actuator scope failure in pilot-000, retained without load results",
+  "jobs": [
+    {"name":"pilot-003","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"pool_only","rates":[14.5],"duration":180},
+    {"name":"pilot-004","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5],"duration":180},
+    {"name":"pilot-005","environment":"kubernetes","pods":30,"pg_cpu":1,"warm":"pool_only","rates":[14.5],"duration":180}
+  ]
+}

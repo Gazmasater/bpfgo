@@ -1,0 +1,342 @@
+{
+  "seed": 20261206,
+  "purpose": "Identical CPU/memory quota per API process and PG=.25 CPU; separate fixed total 435 RPS and fixed 14.5 RPS per API; two independent repeats.",
+  "jobs": [
+    {
+      "name": "scale-0-01-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 1,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-0-30-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-0-01-fixed_total",
+      "environment": "kubernetes",
+      "pods": 1,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        435.0
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-0-03-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 3,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-0-20-fixed_total",
+      "environment": "kubernetes",
+      "pods": 20,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        21.75
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-0-05-fixed_total",
+      "environment": "kubernetes",
+      "pods": 5,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        87.0
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-0-20-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 20,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-0-10-fixed_total",
+      "environment": "kubernetes",
+      "pods": 10,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        43.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-0-03-fixed_total",
+      "environment": "kubernetes",
+      "pods": 3,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        145.0
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-0-05-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 5,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-0-30-fixed_total",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-0-10-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 10,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 0,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-1-20-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 20,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-1-03-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 3,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-1-30-fixed_total",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-1-01-fixed_total",
+      "environment": "kubernetes",
+      "pods": 1,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        435.0
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-1-20-fixed_total",
+      "environment": "kubernetes",
+      "pods": 20,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        21.75
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-1-10-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 10,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-1-05-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 5,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-1-10-fixed_total",
+      "environment": "kubernetes",
+      "pods": 10,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        43.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-1-30-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-1-05-fixed_total",
+      "environment": "kubernetes",
+      "pods": 5,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        87.0
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    },
+    {
+      "name": "scale-1-01-fixed_per_pod",
+      "environment": "kubernetes",
+      "pods": 1,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_per_pod"
+    },
+    {
+      "name": "scale-1-03-fixed_total",
+      "environment": "kubernetes",
+      "pods": 3,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        145.0
+      ],
+      "duration": 60,
+      "repeat": 1,
+      "study": "pod_scaling",
+      "load_axis": "fixed_total"
+    }
+  ]
+}

@@ -50,6 +50,13 @@ generic BTF: `4.15.0-213`, `4.18.0-25`, `5.0.0-65`, `5.3.0-76`, `5.4.0-91` и
 
 ## Важные ограничения
 
+Проверка 2026-12-05: `6.18.33.2-microsoft-standard-WSL2`, amd64, BTF текущего ядра,
+Ubuntu 24.04, cgroup v2. Прошли полный privileged integration suite (TCP/UDP/TLS
+и новый TCP lifecycle), загрузка DaemonSet в kind (Kubernetes v1.33.12), контролируемый отказ
+и нагрузка 20 HTTP-запросов/с. Тесты учитывают отличие namespace PID от kernel TGID.
+Подробности: [STAGE2_REPORT.md](../STAGE2_REPORT.md).
+В Kubernetes-режиме дополнительно обязателен `sock/inet_sock_set_state`.
+
 - Объект генерируется только для `amd64`; ARM64 требует отдельной генерации и
   проверки.
 - Необязательные группы (`mmsg`, `rw`, `l3`) отключаются целиком, если один

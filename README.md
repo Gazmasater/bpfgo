@@ -6,6 +6,33 @@ socket syscalls и `net_dev_queue`, объединяет их в TCP/UDP/ICMP п
 
 ## Возможности
 
+- Kubernetes: TCP-метрики по Pod UID, Node UID и Service UID, Prometheus `/metrics`
+  и JSON `/pods`. [Запуск в kind и описание метрик](docs/kubernetes.md).
+- Групповой детектор: явные перестановки одинаковых Pod, орбиты зависимостей,
+  проекция Рейнольдса и отклонения от медианы орбиты. [Модель и запуск](docs/groups.md),
+  JSON <http://127.0.0.1:19464/groups>, [проверка этапа 3](STAGE3_REPORT.md).
+- Проверка неисправностей: задержки и потери на пути Pod → PostgreSQL,
+  отдельное правило общей деградации, измерение точности и времени обнаружения.
+  [Повторить эксперимент](docs/faults.md), [результаты этапа 4](STAGE4_REPORT.md).
+- Сравнение анализаторов: индивидуальные модели, агрегация Service, Service с остатками и орбиты,
+  CPU/память/экспорт/качество на 3, 10, 30, 100 Pod.
+  [Методика и запуск](docs/comparison.md), [результаты этапа 5](STAGE5_REPORT.md).
+  [Методика этапа 6](docs/stage6.md), [результаты этапа 6](STAGE6_REPORT.md).
+  Исследование дополнительной пользы симметрий завершено; дальнейшая оптимизация орбит не планируется.
+- Pooling, раздельные метрики Go-пула/SQL/TCP и прототип предупреждений
+  перегрузки общей PostgreSQL. [Результаты этапа 7](STAGE7_REPORT.md),
+  [методика](docs/overload.md), запуск `./pooling.ps1`.
+  [Длинная проверка предупреждений и ложных тревог](STAGE8_REPORT.md):
+  `./pooling.ps1 -Experiment ramp` и `./pooling.ps1 -Experiment control`.
+  Этап 8 завершён: польза pooling подтверждена на стенде, но прогноз ограничивают
+  ложные тревоги и потери телеметрии; готовность к production не установлена.
+  [Диагностика очереди и генератор в Pod — этап 9](docs/stage9.md): `./stage9.ps1`.
+  [Результаты этапа 9](STAGE9_REPORT.md): пригодность окон проверена отдельно от
+  способности предсказывать отказ.
+  [Раздельные возмущения, функции отклика и слепая проверка — этап 10](docs/stage10.md):
+  `./stage10.ps1`; первичные записи и хеши сохраняются для каждого прогона.
+  [Результаты 28 прогонов](STAGE10_REPORT.md): оба метода определили 20/20
+  проверочных сценариев по плато; ранний прогноз не подтверждён.
 - IPv4 и IPv6; TCP, UDP, ICMP и ICMPv6.
 - Трассировка `bind`, `connect`, `accept`, `close`, `sendto`/`recvfrom`,
   `sendmsg`/`recvmsg`; опционально `sendmmsg`/`recvmmsg` и socket `read`/`write`.
@@ -31,6 +58,19 @@ socket syscalls и `net_dev_queue`, объединяет их в TCP/UDP/ICMP п
 целевой версии ядра и дистрибутиве.
 
 ## Сборка и запуск
+
+Для стенда `go-lab` готов [DaemonSet](deploy/kubernetes.yaml):
+
+```powershell
+cd C:\Users\admin\bpfgo-procnet
+.\monitor.ps1 build
+.\monitor.ps1 deploy
+.\monitor.ps1 forward
+```
+
+Сводка Pod: <http://127.0.0.1:19464/pods>; Prometheus: <http://127.0.0.1:19464/metrics>.
+В Linux/WSL используйте `bash monitor.sh build`, `deploy`, `forward`.
+Результаты проверки: [STAGE2_REPORT.md](STAGE2_REPORT.md).
 
 ```sh
 go generate ./...

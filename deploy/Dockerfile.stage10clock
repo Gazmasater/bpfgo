@@ -1,0 +1,3 @@
+FROM bpfgo-faultload:stage9
+COPY bin/stage10/stage10clock /stage10clock
+ENTRYPOINT ["/stage10clock"]

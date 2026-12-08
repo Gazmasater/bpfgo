@@ -145,6 +145,29 @@ struct trace_info {
 
 const struct trace_info *unused __attribute__((unused));
 
+/* Separate TCP lifecycle ABI: IP bytes in network order, ports/errno in host
+ * order. Duration: sys_enter_connect -> TCP_ESTABLISHED, never EINPROGRESS. */
+#define TCP_METRIC_ATTEMPT 1
+#define TCP_METRIC_ESTABLISHED 2
+#define TCP_METRIC_ERROR 3
+#define TCP_METRIC_ACCEPT 4
+struct tcp_metric_event {
+    __u64 ts_ns;
+    __u64 start_ns;
+    __u64 duration_ns;
+    __u64 cgroup_id;
+    __u32 tgid;
+    __s32 error;
+    __u16 family;
+    __u16 local_port;
+    __u16 remote_port;
+    __u8 kind;
+    __u8 _pad;
+    __u8 local_ip[16];
+    __u8 remote_ip[16];
+    char comm[16];
+};
+
 /* ===== TLS chunk event (to userspace) ===== */
 struct tls_chunk_event {
     __u64 cookie;

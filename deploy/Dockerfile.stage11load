@@ -1,0 +1,4 @@
+FROM scratch
+COPY stage11load /bpfgo-faultload
+COPY stage11clock /stage11clock
+ENTRYPOINT ["/stage11clock"]

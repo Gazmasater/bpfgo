@@ -1,0 +1,21 @@
+{
+  "modes": ["individual", "service", "orbits"],
+  "scales": [3, 10, 30, 100],
+  "repeats": 5,
+  "order_seed": 20261205,
+  "benchmark_seconds": 0.6,
+  "live_window_seconds": 12,
+  "live_min_samples": 10,
+  "live_rps_per_pod": 1,
+  "live_normal_windows": 2,
+  "live_fault_windows": 3,
+  "live_recovery_windows": 2,
+  "live_fault_score_offsets": [3],
+  "live_recovery_score_offsets": [2],
+  "delay_ms": 80,
+  "error_loss_percent": 100,
+  "confirm_windows": 2,
+  "latency_limit_ms": 20,
+  "error_limit": 0.1,
+  "success": {"cpu_reduction_min": 0.3, "model_memory_reduction_min": 0.3, "extra_missed_trials_max": 0, "detection_latency_increase_max": 0.1}
+}

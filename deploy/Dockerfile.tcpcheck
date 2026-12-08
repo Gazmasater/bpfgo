@@ -1,0 +1,4 @@
+FROM scratch
+COPY bin/tcpcheck-linux /tcpcheck
+USER 65532:65532
+ENTRYPOINT ["/tcpcheck"]

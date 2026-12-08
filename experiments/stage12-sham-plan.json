@@ -1,0 +1,142 @@
+{
+  "created_utc": "2026-12-05T23:38:17.758419+00:00",
+  "seed": 2026120603,
+  "purpose": "SQL warming took 3.240-3.388 monotonic seconds in the five original warm confirmations. Independent randomized pairs compare SQL warm with an additional 3.4-second quiet wait after identical pool opening. This tests the quiet-time confound; no forecast training.",
+  "jobs": [
+    {
+      "name": "sham-0-pool_wait",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_wait",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "warm_sham_confirmation",
+      "warm_wait_seconds": 3.4
+    },
+    {
+      "name": "sham-0-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "warm_sham_confirmation"
+    },
+    {
+      "name": "sham-1-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "warm_sham_confirmation"
+    },
+    {
+      "name": "sham-1-pool_wait",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_wait",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "warm_sham_confirmation",
+      "warm_wait_seconds": 3.4
+    },
+    {
+      "name": "sham-2-pool_wait",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_wait",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 2,
+      "study": "warm_sham_confirmation",
+      "warm_wait_seconds": 3.4
+    },
+    {
+      "name": "sham-2-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 2,
+      "study": "warm_sham_confirmation"
+    },
+    {
+      "name": "sham-3-pool_wait",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_wait",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 3,
+      "study": "warm_sham_confirmation",
+      "warm_wait_seconds": 3.4
+    },
+    {
+      "name": "sham-3-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 3,
+      "study": "warm_sham_confirmation"
+    },
+    {
+      "name": "sham-4-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 4,
+      "study": "warm_sham_confirmation"
+    },
+    {
+      "name": "sham-4-pool_wait",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_wait",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 4,
+      "study": "warm_sham_confirmation",
+      "warm_wait_seconds": 3.4
+    }
+  ]
+}

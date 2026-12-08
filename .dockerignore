@@ -1,0 +1,8 @@
+.git
+results
+experiments/results
+bin/*
+!bin/bpfgo-linux
+!bin/tcpcheck-linux
+!bin/stage9/
+!bin/stage10/

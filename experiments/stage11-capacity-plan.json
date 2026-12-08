@@ -1,0 +1,5 @@
+{
+  "role": "capacity_exploration",
+  "jobs": [{"name":"capacity-000","split":"exploration","scenario":"capacity","repeat":0,"rates":[1,4,10,20,40,60,80,120,160],"step_seconds":20,"duration_seconds":180}],
+  "capacity_definition": "Operational offered-rate boundary: steady last 10 seconds success throughput below 95% of scheduled demand or >1% errors, reproduced and bracketed within 10%; separate SLO boundary p95>=200ms. A generator scheduling gap or monitor loss is a confound, not evidence of server capacity."
+}

@@ -142,3 +142,32 @@ struct {
 } tls_chunk_scratch SEC(".maps");
 
 char LICENSE[] SEC("license") = "Dual BSD/GPL";
+
+struct {
+    __uint(type, BPF_MAP_TYPE_ARRAY);
+    __uint(max_entries, 1);
+    __type(key, __u32);
+    __type(value, __u8);
+} tcp_metrics_config SEC(".maps");
+struct {
+    __uint(type, BPF_MAP_TYPE_HASH);
+    __uint(max_entries, 32768);
+    __type(key, __u64); /* struct sock pointer */
+    __type(value, struct tcp_metric_event);
+} tcp_pending SEC(".maps");
+struct {
+    __uint(type, BPF_MAP_TYPE_HASH);
+    __uint(max_entries, 16384);
+    __type(key, __u64); /* syscall pid_tgid */
+    __type(value, __u64); /* struct sock pointer */
+} tcp_calls SEC(".maps");
+struct {
+    __uint(type, BPF_MAP_TYPE_PERF_EVENT_ARRAY);
+    __uint(max_entries, 128);
+} tcp_metric_events SEC(".maps");
+struct {
+    __uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
+    __uint(max_entries, 2); /* failed perf output / failed tracking insert */
+    __type(key, __u32);
+    __type(value, __u64);
+} tcp_metric_drops SEC(".maps");

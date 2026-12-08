@@ -8,6 +8,7 @@
 #include "abi.h"
 #include "maps.h"
 #include "helpers.h"
+#include "probes/tcp_metrics.bpf.c"
 
 #include "probes/connect.bpf.c"
 #include "probes/bind.bpf.c"

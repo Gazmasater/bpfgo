@@ -1,0 +1,28 @@
+{
+  "role": "capacity_exploration_controlled_pg",
+  "pg_cpu_limit": "250m",
+  "jobs": [
+    {
+      "name": "capacity-000",
+      "split": "exploration",
+      "scenario": "capacity",
+      "repeat": 0,
+      "rates": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        40,
+        50,
+        60
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 220
+    }
+  ],
+  "amendment": "Original 1CPU experiment is generator/host-confounded. Controlled 250m PostgreSQL quota isolates a bottleneck below generator range. Original capacity remains unmeasured; percentages apply only to new quota."
+}

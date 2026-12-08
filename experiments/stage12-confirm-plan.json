@@ -1,0 +1,246 @@
+{
+  "seed": 20261206,
+  "purpose": "Independent warm/cold repetitions and CPU, liveness, observer contrasts. Frozen after pilot-003..005.",
+  "jobs": [
+    {
+      "name": "confirm-0-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-0-pool_only",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-1-pool_only",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-1-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-2-pool_only",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 2,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-2-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 2,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-3-pool_only",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 3,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-3-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 3,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-4-pool_only",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 4,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "confirm-4-sql_all",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 4,
+      "study": "warm_confirmation"
+    },
+    {
+      "name": "contrast-0-0",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "legacy_sampler": true,
+      "study": "observer"
+    },
+    {
+      "name": "contrast-0-1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "cpu"
+    },
+    {
+      "name": "contrast-0-2",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "liveness": false,
+      "study": "liveness"
+    },
+    {
+      "name": "contrast-0-3",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "legacy_sampler": true,
+      "study": "observer"
+    },
+    {
+      "name": "contrast-1-0",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "cpu"
+    },
+    {
+      "name": "contrast-1-1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "legacy_sampler": true,
+      "study": "observer"
+    },
+    {
+      "name": "contrast-1-2",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "pool_only",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "liveness": false,
+      "study": "liveness"
+    },
+    {
+      "name": "contrast-1-3",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "legacy_sampler": true,
+      "study": "observer"
+    }
+  ]
+}

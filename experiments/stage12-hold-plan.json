@@ -1,0 +1,114 @@
+{
+  "seed": 20261206,
+  "purpose": "Actual independent 5,15,30 minute holds in each environment; same 30 API, PG=.25 CPU, SQL warm, 435 RPS; no extrapolation from shorter runs.",
+  "jobs": [
+    {
+      "name": "hold-docker-300",
+      "environment": "docker",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 300,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-linux-300",
+      "environment": "linux",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 300,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-kubernetes-300",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 300,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-kubernetes-900",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 900,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-docker-900",
+      "environment": "docker",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 900,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-linux-900",
+      "environment": "linux",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 900,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-docker-1800",
+      "environment": "docker",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-linux-1800",
+      "environment": "linux",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "long_constant"
+    },
+    {
+      "name": "hold-kubernetes-1800",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "long_constant"
+    }
+  ]
+}

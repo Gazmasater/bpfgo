@@ -1,0 +1,57 @@
+{
+  "role": "intervention_transport_pilot",
+  "pg_cpu_limit": "250m",
+  "direct_transport": true,
+  "prewarm_all_connections": true,
+  "sample_seconds": 1,
+  "jobs": [
+    {
+      "name": "pilot-000",
+      "scenario": "tcp",
+      "split": "pilot",
+      "repeat": 0,
+      "rates": [
+        17.5
+      ],
+      "step_seconds": 2,
+      "duration_seconds": 50,
+      "actions": [
+        {
+          "at": 15,
+          "tcp_ms": 10
+        },
+        {
+          "at": 25,
+          "tcp_ms": 20
+        },
+        {
+          "at": 35
+        }
+      ]
+    },
+    {
+      "name": "pilot-001",
+      "scenario": "sql",
+      "split": "pilot",
+      "repeat": 0,
+      "rates": [
+        17.5
+      ],
+      "step_seconds": 2,
+      "duration_seconds": 50,
+      "actions": [
+        {
+          "at": 15,
+          "sql_ms": 10
+        },
+        {
+          "at": 25,
+          "sql_ms": 20
+        },
+        {
+          "at": 35
+        }
+      ]
+    }
+  ]
+}

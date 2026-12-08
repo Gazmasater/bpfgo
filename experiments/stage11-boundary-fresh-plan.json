@@ -1,0 +1,156 @@
+{
+  "role": "capacity_fresh_state_and_intervention_pilot",
+  "pg_cpu_limit": "250m",
+  "direct_transport": true,
+  "sample_seconds": 1,
+  "jobs": [
+    {
+      "name": "capacity-000",
+      "split": "calibration",
+      "scenario": "capacity",
+      "repeat": 0,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-001",
+      "split": "calibration",
+      "scenario": "capacity",
+      "repeat": 1,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-002",
+      "split": "test",
+      "scenario": "capacity",
+      "repeat": 2,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-003",
+      "split": "test",
+      "scenario": "capacity",
+      "repeat": 3,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-004",
+      "split": "test",
+      "scenario": "capacity",
+      "repeat": 4,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "pilot-000",
+      "scenario": "tcp",
+      "split": "pilot",
+      "repeat": 0,
+      "rates": [
+        17.5
+      ],
+      "step_seconds": 2,
+      "duration_seconds": 50,
+      "actions": [
+        {
+          "at": 15,
+          "tcp_ms": 10
+        },
+        {
+          "at": 25,
+          "tcp_ms": 20
+        },
+        {
+          "at": 35
+        }
+      ]
+    },
+    {
+      "name": "pilot-001",
+      "scenario": "sql",
+      "split": "pilot",
+      "repeat": 0,
+      "rates": [
+        17.5
+      ],
+      "step_seconds": 2,
+      "duration_seconds": 50,
+      "actions": [
+        {
+          "at": 15,
+          "sql_ms": 10
+        },
+        {
+          "at": 25,
+          "sql_ms": 20
+        },
+        {
+          "at": 35
+        }
+      ]
+    }
+  ],
+  "capacity_definition": "Two consecutive steady plateaus with successful throughput <95% demand or errors >1%; first of pair is upper bound; isolated recovered failures retained separately. Fresh PostgreSQL Pod and 120 prewarmed connections every run. V1 validation failed and is not reused as V2 validation.",
+  "seed": 20261226,
+  "prewarm_all_connections": true,
+  "initial_state": "All 120 pool connections explicitly opened and verified before driver; 20 seconds at 120 RPS precede boundary ladder.",
+  "reset_postgres_each_case": true
+}

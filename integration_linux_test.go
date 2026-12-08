@@ -118,7 +118,7 @@ func TestIntegrationCapturesUDPSyscalls(t *testing.T) {
 			continue
 		}
 		event := *(*bpfTraceInfo)(unsafe.Pointer(&record.RawSample[0]))
-		if event.Tgid != uint32(os.Getpid()) {
+		if event.Tgid != uint32(integrationKernelPID(t)) {
 			continue
 		}
 		if event.Event == EV_SENDTO || event.Event == EV_RECVFROM {
@@ -221,7 +221,7 @@ func TestIntegrationCapturesTCPLoopbackSyscalls(t *testing.T) {
 			continue
 		}
 		event := *(*bpfTraceInfo)(unsafe.Pointer(&record.RawSample[0]))
-		if event.Tgid != uint32(os.Getpid()) {
+		if event.Tgid != uint32(integrationKernelPID(t)) {
 			continue
 		}
 		switch event.Event {
@@ -324,7 +324,7 @@ func TestIntegrationExtractsTLSSNI(t *testing.T) {
 			continue
 		}
 		event := *(*bpfTlsChunkEvent)(unsafe.Pointer(&record.RawSample[0]))
-		if event.Tgid != uint32(os.Getpid()) || event.Event != EV_TLS_CHUNK || event.Len > uint32(len(event.Data)) {
+		if event.Tgid != uint32(integrationKernelPID(t)) || event.Event != EV_TLS_CHUNK || event.Len > uint32(len(event.Data)) {
 			continue
 		}
 		if sni, ok := assembler.Push(event.Cookie, event.Data[:event.Len]); ok && sni == serverName {
@@ -403,7 +403,7 @@ func TestIntegrationTLSCaptureDisabled(t *testing.T) {
 func TestIntegrationCorrelatesTLSSNIWithFlow(t *testing.T) {
 	requireIntegration(t)
 
-	tracer := startIntegrationTracerForPID(t, os.Getpid())
+	tracer := startIntegrationTracerForPID(t, integrationKernelPID(t))
 	const serverName = "bpfgo.test"
 
 	serverConfig, err := testTLSConfig()
@@ -459,7 +459,7 @@ func TestIntegrationCorrelatesTLSSNIWithFlow(t *testing.T) {
 func TestIntegrationDisablesTLSWhenRWOff(t *testing.T) {
 	requireIntegration(t)
 
-	tracer := startIntegrationTracerForPID(t, os.Getpid(), "-rw=false")
+	tracer := startIntegrationTracerForPID(t, integrationKernelPID(t), "-rw=false")
 	serverConfig, err := testTLSConfig()
 	if err != nil {
 		t.Fatalf("create TLS server config: %v", err)
@@ -512,7 +512,7 @@ func TestIntegrationDisablesTLSWhenRWOff(t *testing.T) {
 func TestIntegrationDisablesSNIParsing(t *testing.T) {
 	requireIntegration(t)
 
-	tracer := startIntegrationTracerForPID(t, os.Getpid(), "-sni=false")
+	tracer := startIntegrationTracerForPID(t, integrationKernelPID(t), "-sni=false")
 	serverConfig, err := testTLSConfig()
 	if err != nil {
 		t.Fatalf("create TLS server config: %v", err)
@@ -566,7 +566,7 @@ func TestIntegrationDisablesSNIParsing(t *testing.T) {
 func TestIntegrationDisablesL3Hints(t *testing.T) {
 	requireIntegration(t)
 
-	tracer := startIntegrationTracerForPID(t, os.Getpid())
+	tracer := startIntegrationTracerForPID(t, integrationKernelPID(t))
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")
 	if err != nil {
 		t.Fatalf("listen on TCP loopback: %v", err)
@@ -627,7 +627,7 @@ func TestIntegrationDisablesL3Hints(t *testing.T) {
 func TestIntegrationDisablesMmsg(t *testing.T) {
 	requireIntegration(t)
 
-	tracer := startIntegrationTracerForPID(t, os.Getpid(), "-mmsg=false")
+	tracer := startIntegrationTracerForPID(t, integrationKernelPID(t), "-mmsg=false")
 	serverFD, err := syscall.Socket(syscall.AF_INET, syscall.SOCK_DGRAM, 0)
 	if err != nil {
 		t.Fatalf("create UDP server socket: %v", err)
@@ -733,7 +733,23 @@ func TestIntegrationFiltersOtherPIDs(t *testing.T) {
 		}
 	})
 
-	tracer := startIntegrationTracerForPID(t, helper.Process.Pid)
+	// WSL/container PID namespaces do not share the kernel's TGID numbering.
+	var helperKernelPID int
+	deadline := time.Now().Add(10 * time.Second)
+	for time.Now().Before(deadline) {
+		data, err := os.ReadFile(startFile + ".pid")
+		if err == nil {
+			helperKernelPID, err = strconv.Atoi(string(data))
+			if err == nil && helperKernelPID > 0 {
+				break
+			}
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if helperKernelPID == 0 {
+		t.Fatal("helper did not report its kernel TGID")
+	}
+	tracer := startIntegrationTracerForPID(t, helperKernelPID)
 	if err := os.WriteFile(startFile, []byte("go"), 0o600); err != nil {
 		t.Fatalf("release PID-filter client helper: %v", err)
 	}
@@ -747,8 +763,8 @@ func TestIntegrationFiltersOtherPIDs(t *testing.T) {
 	time.Sleep(300 * time.Millisecond)
 
 	output := tracer.stop(t)
-	helperPID := strconv.Itoa(helper.Process.Pid)
-	parentPID := strconv.Itoa(os.Getpid())
+	helperPID := strconv.Itoa(helperKernelPID)
+	parentPID := strconv.Itoa(integrationKernelPID(t))
 	if !strings.Contains(output, "FLOW  TCP   pid="+helperPID+"(") {
 		t.Fatalf("tracer missed flow from selected PID %s:\n%s", helperPID, output)
 	}
@@ -765,6 +781,9 @@ func TestIntegrationPIDFilterClientHelper(t *testing.T) {
 	startFile := os.Getenv(pidFilterStartFileEnv)
 	if address == "" || startFile == "" {
 		t.Fatal("PID-filter helper is missing its address or start file")
+	}
+	if err := os.WriteFile(startFile+".pid", []byte(strconv.Itoa(integrationKernelPID(t))), 0o600); err != nil {
+		t.Fatal(err)
 	}
 
 	deadline := time.Now().Add(10 * time.Second)

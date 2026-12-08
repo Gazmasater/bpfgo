@@ -17,11 +17,13 @@ import (
 	"time"
 	"unsafe"
 
+	"bpfgo/internal/kubemetrics"
+
 	"github.com/cilium/ebpf/perf"
 	"github.com/cilium/ebpf/rlimit"
 )
 
-//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -tags linux -target amd64 -type trace_info -type tls_chunk_event bpf internal/ebpf/trace.bpf.c -- -Iinternal/ebpf
+//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -tags linux -target amd64 -type trace_info -type tls_chunk_event -type tcp_metric_event bpf internal/ebpf/trace.bpf.c -- -Iinternal/ebpf
 
 var objs bpfObjects
 
@@ -147,6 +149,19 @@ func main() {
 		log.Fatalf("configure TLS ports: %v", err)
 	}
 
+	var kubeMonitor *kubemetrics.Monitor
+	if *flgKubernetes {
+		if *flgMetricsAddr == "" {
+			log.Fatal("-kubernetes requires -metricsAddr")
+		}
+		var closeMonitor func()
+		kubeMonitor, closeMonitor, err = startKubernetesMetrics(&objs)
+		if err != nil {
+			log.Fatalf("Kubernetes metrics: %v", err)
+		}
+		defer closeMonitor()
+	}
+
 	if *flgPprof {
 		go func() {
 			log.Printf("pprof on %s", *flgPprofAddr)
@@ -159,6 +174,12 @@ func main() {
 		go func() {
 			mux := http.NewServeMux()
 			mux.Handle("/debug/vars", expvar.Handler())
+			if kubeMonitor != nil {
+				mux.HandleFunc("/metrics", kubeMonitor.Prometheus)
+				mux.HandleFunc("/pods", kubeMonitor.PodsJSON)
+				mux.HandleFunc("/groups", kubeMonitor.GroupsJSON)
+				mux.HandleFunc("/readyz", kubeMonitor.Health)
+			}
 			server := &http.Server{
 				Addr:              *flgMetricsAddr,
 				Handler:           mux,
@@ -173,11 +194,20 @@ func main() {
 
 	selfName := filepath.Base(os.Args[0])
 
-	links, err := attachProbeGroups(buildProbeGroups(&objs, *flgMmsg, *flgRW, *flgL3))
+	groups := buildProbeGroups(&objs, *flgMmsg, *flgRW, *flgL3)
+	if kubeMonitor != nil {
+		groups = append(groups, probeGroup{name: "TCP lifecycle", required: true, probes: []tracepointProbe{
+			tracepoint("sock", "inet_sock_set_state", objs.TraceTcpMetricState),
+		}})
+	}
+	links, err := attachProbeGroups(groups)
 	if err != nil {
 		log.Fatalf("attach probes: %v", err)
 	}
 	defer closeLinks(links)
+	if kubeMonitor != nil {
+		kubeMonitor.Attached()
+	}
 
 	// main flow perf reader
 	rd, perCPUBytes, err := openPerfReaderTotalBudget(objs.TraceEvents, *flgPerfMB)

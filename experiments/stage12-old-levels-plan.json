@@ -1,0 +1,215 @@
+{
+  "created_utc": "2026-12-05T23:32:24.064040+00:00",
+  "seed": 2026120602,
+  "purpose": "Two repeats of every remaining Stage11 load fraction with full SQL warm at .25 and 1 PG CPU. Determine whether cold state alone suffices to explain all five old baseline levels. Exploratory short holds; no claim of stationary capacity.",
+  "jobs": [
+    {
+      "name": "oldlevel-0-696-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        23.2
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-0-609-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        20.3
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-0-609-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        20.3
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-0-783-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        26.1
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-0-826p5-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        27.55
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-0-826p5-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        27.55
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-0-783-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        26.1
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-0-696-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        23.2
+      ],
+      "duration": 120,
+      "repeat": 0,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-783-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        26.1
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-609-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        20.3
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-783-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        26.1
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-609-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        20.3
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-826p5-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        27.55
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-826p5-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        27.55
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-696-cpu0p25",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        23.2
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    },
+    {
+      "name": "oldlevel-1-696-cpu1",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        23.2
+      ],
+      "duration": 120,
+      "repeat": 1,
+      "study": "old_baseline_levels"
+    }
+  ]
+}

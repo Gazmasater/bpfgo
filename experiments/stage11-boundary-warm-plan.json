@@ -1,0 +1,107 @@
+{
+  "role": "capacity_boundary",
+  "pg_cpu_limit": "250m",
+  "direct_transport": true,
+  "sample_seconds": 1,
+  "jobs": [
+    {
+      "name": "capacity-000",
+      "split": "calibration",
+      "scenario": "capacity",
+      "repeat": 0,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-001",
+      "split": "calibration",
+      "scenario": "capacity",
+      "repeat": 1,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-002",
+      "split": "test",
+      "scenario": "capacity",
+      "repeat": 2,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-003",
+      "split": "test",
+      "scenario": "capacity",
+      "repeat": 3,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    },
+    {
+      "name": "capacity-004",
+      "split": "test",
+      "scenario": "capacity",
+      "repeat": 4,
+      "rates": [
+        4,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "step_seconds": 20,
+      "duration_seconds": 180
+    }
+  ],
+  "capacity_definition": "First steady plateau with successful throughput <95% demand or HTTP/transport errors >1%; separate generator drops, scheduling lag, telemetry loss, Pod restarts. Boundary bracketed by adjacent levels; independent validation uses entire new runs.",
+  "seed": 20261226,
+  "prewarm_all_connections": true,
+  "initial_state": "All 120 pool connections explicitly opened and verified before driver; 20 seconds at 120 RPS precede boundary ladder."
+}

@@ -1,0 +1,8 @@
+{
+  "purpose": "Mechanism discovery; isolated namespace, no forecasting, original Stage11 files untouched",
+  "jobs": [
+    {"name":"pilot-000","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"pool_only","rates":[14.5],"duration":180},
+    {"name":"pilot-001","environment":"kubernetes","pods":30,"pg_cpu":0.25,"warm":"sql_all","rates":[14.5],"duration":180},
+    {"name":"pilot-002","environment":"kubernetes","pods":30,"pg_cpu":1,"warm":"pool_only","rates":[14.5],"duration":180}
+  ]
+}

@@ -3,6 +3,7 @@
 SEC("tracepoint/syscalls/sys_enter_connect")
 int trace_connect_enter(struct trace_event_raw_sys_enter *ctx)
 {
+    tcp_metric_connect_enter(ctx);
     __u64 id   = bpf_get_current_pid_tgid();
     __u32 tgid = id >> 32;
 
@@ -29,6 +30,7 @@ int trace_connect_enter(struct trace_event_raw_sys_enter *ctx)
 SEC("tracepoint/syscalls/sys_exit_connect")
 int trace_connect_exit(struct trace_event_raw_sys_exit *ctx)
 {
+    tcp_metric_connect_exit(ctx);
     __u64 id   = bpf_get_current_pid_tgid();
     __u32 tgid = id >> 32;
 
@@ -112,6 +114,8 @@ static __always_inline int accept_exit_common(struct trace_event_raw_sys_exit *c
     __s64 newfd = 0;
     if (read_sys_exit_ret(ctx, &newfd) < 0 || newfd < 0)
         goto cleanup;
+
+    tcp_metric_accept(ctx, (int)newfd);
 
     struct fd_state_t st = {};
     if (fill_fd_state((int)newfd, &st) < 0)

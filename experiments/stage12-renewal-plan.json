@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-06T00:26:23.876263+00:00",
+  "seed": 2026120604,
+  "trigger": "Completed hold-docker-300: 288 healthy seconds followed by 12 SLO seconds, 120 MaxLifetimeClosed, 1.7207% cohort HTTP errors, no PG restart, host IO PSI max .57%, GC pause upper bound .02097s.",
+  "purpose": "Two explicit 30-minute counterfactuals. Compare Docker lifetime=0 to planned Docker default lifetime at same .25 CPU; compare Kubernetes PG1 CPU to planned Kubernetes .25 CPU with the same default lifetime. Keep every failure; these are single long controls, not five independent replications.",
+  "jobs": [
+    {
+      "name": "renewal-docker-no-lifetime-1800",
+      "environment": "docker",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "lifetime": "0s",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "renewal_counterfactual"
+    },
+    {
+      "name": "renewal-kubernetes-cpu1-1800",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 1,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "renewal_counterfactual"
+    }
+  ]
+}

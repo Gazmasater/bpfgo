@@ -1,0 +1,76 @@
+{
+  "stage": 11,
+  "pods": 30,
+  "max_open": 4,
+  "max_idle": 4,
+  "rate_per_pod": 1,
+  "sample_seconds": 1,
+  "start_delay_seconds": 8,
+  "drain_seconds": 4,
+  "workers_per_pod": 64,
+  "monitor_image": "bpfgo:stage9",
+  "api_image": "go-lab:stage10",
+  "driver_image": "bpfgo-faultload:stage11",
+  "lease_seconds": 120,
+  "maximum_anchor_uncertainty_seconds": 0.1,
+  "baseline_windows": 10,
+  "role": "actuator_pilot",
+  "pg_cpu_limit": "250m",
+  "direct_transport": true,
+  "jobs": [
+    {
+      "name": "pilot-000",
+      "scenario": "tcp",
+      "split": "pilot",
+      "repeat": 0,
+      "rates": [
+        17.5
+      ],
+      "step_seconds": 2,
+      "duration_seconds": 50,
+      "actions": [
+        {
+          "at": 15,
+          "tcp_ms": 10
+        },
+        {
+          "at": 25,
+          "tcp_ms": 20
+        },
+        {
+          "at": 35
+        }
+      ]
+    },
+    {
+      "name": "pilot-001",
+      "scenario": "sql",
+      "split": "pilot",
+      "repeat": 0,
+      "rates": [
+        17.5
+      ],
+      "step_seconds": 2,
+      "duration_seconds": 50,
+      "actions": [
+        {
+          "at": 15,
+          "sql_ms": 10
+        },
+        {
+          "at": 25,
+          "sql_ms": 20
+        },
+        {
+          "at": 35
+        }
+      ]
+    }
+  ],
+  "capacity_definition": "Two consecutive steady plateaus with successful throughput <95% demand or errors >1%; first of pair is upper bound; isolated recovered failures retained separately. Fresh PostgreSQL Pod and 120 prewarmed connections every run. V1 validation failed and is not reused as V2 validation.",
+  "seed": 20261226,
+  "prewarm_all_connections": true,
+  "initial_state": "All 120 pool connections explicitly opened and verified before driver; 20 seconds at 120 RPS precede boundary ladder.",
+  "reset_postgres_each_case": true,
+  "forecast": false
+}

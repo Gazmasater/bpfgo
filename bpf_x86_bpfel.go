@@ -62,6 +62,23 @@ type bpfMsgPtrflagsT struct {
 	Pad   uint32
 }
 
+type bpfTcpMetricEvent struct {
+	TsNs       uint64
+	StartNs    uint64
+	DurationNs uint64
+	CgroupId   uint64
+	Tgid       uint32
+	Error      int32
+	Family     uint16
+	LocalPort  uint16
+	RemotePort uint16
+	Kind       uint8
+	Pad        uint8
+	LocalIp    [16]uint8
+	RemoteIp   [16]uint8
+	Comm       [16]int8
+}
+
 type bpfTlsChunkEvent struct {
 	Cookie uint64
 	TsNs   uint64
@@ -152,57 +169,63 @@ type bpfSpecs struct {
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type bpfProgramSpecs struct {
-	TraceAccept4Enter  *ebpf.ProgramSpec `ebpf:"trace_accept4_enter"`
-	TraceAccept4Exit   *ebpf.ProgramSpec `ebpf:"trace_accept4_exit"`
-	TraceAcceptEnter   *ebpf.ProgramSpec `ebpf:"trace_accept_enter"`
-	TraceAcceptExit    *ebpf.ProgramSpec `ebpf:"trace_accept_exit"`
-	TraceBindEnter     *ebpf.ProgramSpec `ebpf:"trace_bind_enter"`
-	TraceBindExit      *ebpf.ProgramSpec `ebpf:"trace_bind_exit"`
-	TraceCloseEnter    *ebpf.ProgramSpec `ebpf:"trace_close_enter"`
-	TraceConnectEnter  *ebpf.ProgramSpec `ebpf:"trace_connect_enter"`
-	TraceConnectExit   *ebpf.ProgramSpec `ebpf:"trace_connect_exit"`
-	TraceNetDevQueue   *ebpf.ProgramSpec `ebpf:"trace_net_dev_queue"`
-	TraceReadEnter     *ebpf.ProgramSpec `ebpf:"trace_read_enter"`
-	TraceReadExit      *ebpf.ProgramSpec `ebpf:"trace_read_exit"`
-	TraceRecvfromEnter *ebpf.ProgramSpec `ebpf:"trace_recvfrom_enter"`
-	TraceRecvfromExit  *ebpf.ProgramSpec `ebpf:"trace_recvfrom_exit"`
-	TraceRecvmmsgEnter *ebpf.ProgramSpec `ebpf:"trace_recvmmsg_enter"`
-	TraceRecvmmsgExit  *ebpf.ProgramSpec `ebpf:"trace_recvmmsg_exit"`
-	TraceRecvmsgEnter  *ebpf.ProgramSpec `ebpf:"trace_recvmsg_enter"`
-	TraceRecvmsgExit   *ebpf.ProgramSpec `ebpf:"trace_recvmsg_exit"`
-	TraceSendmmsgEnter *ebpf.ProgramSpec `ebpf:"trace_sendmmsg_enter"`
-	TraceSendmmsgExit  *ebpf.ProgramSpec `ebpf:"trace_sendmmsg_exit"`
-	TraceSendmsgEnter  *ebpf.ProgramSpec `ebpf:"trace_sendmsg_enter"`
-	TraceSendmsgExit   *ebpf.ProgramSpec `ebpf:"trace_sendmsg_exit"`
-	TraceSendtoEnter   *ebpf.ProgramSpec `ebpf:"trace_sendto_enter"`
-	TraceSendtoExit    *ebpf.ProgramSpec `ebpf:"trace_sendto_exit"`
-	TraceWriteEnter    *ebpf.ProgramSpec `ebpf:"trace_write_enter"`
-	TraceWriteExit     *ebpf.ProgramSpec `ebpf:"trace_write_exit"`
+	TraceAccept4Enter   *ebpf.ProgramSpec `ebpf:"trace_accept4_enter"`
+	TraceAccept4Exit    *ebpf.ProgramSpec `ebpf:"trace_accept4_exit"`
+	TraceAcceptEnter    *ebpf.ProgramSpec `ebpf:"trace_accept_enter"`
+	TraceAcceptExit     *ebpf.ProgramSpec `ebpf:"trace_accept_exit"`
+	TraceBindEnter      *ebpf.ProgramSpec `ebpf:"trace_bind_enter"`
+	TraceBindExit       *ebpf.ProgramSpec `ebpf:"trace_bind_exit"`
+	TraceCloseEnter     *ebpf.ProgramSpec `ebpf:"trace_close_enter"`
+	TraceConnectEnter   *ebpf.ProgramSpec `ebpf:"trace_connect_enter"`
+	TraceConnectExit    *ebpf.ProgramSpec `ebpf:"trace_connect_exit"`
+	TraceNetDevQueue    *ebpf.ProgramSpec `ebpf:"trace_net_dev_queue"`
+	TraceReadEnter      *ebpf.ProgramSpec `ebpf:"trace_read_enter"`
+	TraceReadExit       *ebpf.ProgramSpec `ebpf:"trace_read_exit"`
+	TraceRecvfromEnter  *ebpf.ProgramSpec `ebpf:"trace_recvfrom_enter"`
+	TraceRecvfromExit   *ebpf.ProgramSpec `ebpf:"trace_recvfrom_exit"`
+	TraceRecvmmsgEnter  *ebpf.ProgramSpec `ebpf:"trace_recvmmsg_enter"`
+	TraceRecvmmsgExit   *ebpf.ProgramSpec `ebpf:"trace_recvmmsg_exit"`
+	TraceRecvmsgEnter   *ebpf.ProgramSpec `ebpf:"trace_recvmsg_enter"`
+	TraceRecvmsgExit    *ebpf.ProgramSpec `ebpf:"trace_recvmsg_exit"`
+	TraceSendmmsgEnter  *ebpf.ProgramSpec `ebpf:"trace_sendmmsg_enter"`
+	TraceSendmmsgExit   *ebpf.ProgramSpec `ebpf:"trace_sendmmsg_exit"`
+	TraceSendmsgEnter   *ebpf.ProgramSpec `ebpf:"trace_sendmsg_enter"`
+	TraceSendmsgExit    *ebpf.ProgramSpec `ebpf:"trace_sendmsg_exit"`
+	TraceSendtoEnter    *ebpf.ProgramSpec `ebpf:"trace_sendto_enter"`
+	TraceSendtoExit     *ebpf.ProgramSpec `ebpf:"trace_sendto_exit"`
+	TraceTcpMetricState *ebpf.ProgramSpec `ebpf:"trace_tcp_metric_state"`
+	TraceWriteEnter     *ebpf.ProgramSpec `ebpf:"trace_write_enter"`
+	TraceWriteExit      *ebpf.ProgramSpec `ebpf:"trace_write_exit"`
 }
 
 // bpfMapSpecs contains maps before they are loaded into the kernel.
 //
 // It can be passed ebpf.CollectionSpec.Assign.
 type bpfMapSpecs struct {
-	AddrBindMap     *ebpf.MapSpec `ebpf:"addrBind_map"`
-	AddrConnectMap  *ebpf.MapSpec `ebpf:"addrConnect_map"`
-	AddrRecvMap     *ebpf.MapSpec `ebpf:"addrRecv_map"`
-	AddrSendMap     *ebpf.MapSpec `ebpf:"addrSend_map"`
-	ConnInfoMap     *ebpf.MapSpec `ebpf:"conn_info_map"`
-	ConnectFdMap    *ebpf.MapSpec `ebpf:"connect_fd_map"`
-	FdStateMap      *ebpf.MapSpec `ebpf:"fd_state_map"`
-	MmsgRecvMap     *ebpf.MapSpec `ebpf:"mmsgRecv_map"`
-	MmsgSendMap     *ebpf.MapSpec `ebpf:"mmsgSend_map"`
-	MsgRecvMap      *ebpf.MapSpec `ebpf:"msgRecv_map"`
-	MsgSendMap      *ebpf.MapSpec `ebpf:"msgSend_map"`
-	TlsChunkScratch *ebpf.MapSpec `ebpf:"tls_chunk_scratch"`
-	TlsConfigMap    *ebpf.MapSpec `ebpf:"tls_config_map"`
-	TlsDoneMap      *ebpf.MapSpec `ebpf:"tls_done_map"`
-	TlsEvents       *ebpf.MapSpec `ebpf:"tls_events"`
-	TlsPortsMap     *ebpf.MapSpec `ebpf:"tls_ports_map"`
-	TlsSeqMap       *ebpf.MapSpec `ebpf:"tls_seq_map"`
-	TraceEvents     *ebpf.MapSpec `ebpf:"trace_events"`
-	WriteArgsMap    *ebpf.MapSpec `ebpf:"write_args_map"`
+	AddrBindMap      *ebpf.MapSpec `ebpf:"addrBind_map"`
+	AddrConnectMap   *ebpf.MapSpec `ebpf:"addrConnect_map"`
+	AddrRecvMap      *ebpf.MapSpec `ebpf:"addrRecv_map"`
+	AddrSendMap      *ebpf.MapSpec `ebpf:"addrSend_map"`
+	ConnInfoMap      *ebpf.MapSpec `ebpf:"conn_info_map"`
+	ConnectFdMap     *ebpf.MapSpec `ebpf:"connect_fd_map"`
+	FdStateMap       *ebpf.MapSpec `ebpf:"fd_state_map"`
+	MmsgRecvMap      *ebpf.MapSpec `ebpf:"mmsgRecv_map"`
+	MmsgSendMap      *ebpf.MapSpec `ebpf:"mmsgSend_map"`
+	MsgRecvMap       *ebpf.MapSpec `ebpf:"msgRecv_map"`
+	MsgSendMap       *ebpf.MapSpec `ebpf:"msgSend_map"`
+	TcpCalls         *ebpf.MapSpec `ebpf:"tcp_calls"`
+	TcpMetricDrops   *ebpf.MapSpec `ebpf:"tcp_metric_drops"`
+	TcpMetricEvents  *ebpf.MapSpec `ebpf:"tcp_metric_events"`
+	TcpMetricsConfig *ebpf.MapSpec `ebpf:"tcp_metrics_config"`
+	TcpPending       *ebpf.MapSpec `ebpf:"tcp_pending"`
+	TlsChunkScratch  *ebpf.MapSpec `ebpf:"tls_chunk_scratch"`
+	TlsConfigMap     *ebpf.MapSpec `ebpf:"tls_config_map"`
+	TlsDoneMap       *ebpf.MapSpec `ebpf:"tls_done_map"`
+	TlsEvents        *ebpf.MapSpec `ebpf:"tls_events"`
+	TlsPortsMap      *ebpf.MapSpec `ebpf:"tls_ports_map"`
+	TlsSeqMap        *ebpf.MapSpec `ebpf:"tls_seq_map"`
+	TraceEvents      *ebpf.MapSpec `ebpf:"trace_events"`
+	WriteArgsMap     *ebpf.MapSpec `ebpf:"write_args_map"`
 }
 
 // bpfVariableSpecs contains global variables before they are loaded into the kernel.
@@ -232,25 +255,30 @@ func (o *bpfObjects) Close() error {
 //
 // It can be passed to loadBpfObjects or ebpf.CollectionSpec.LoadAndAssign.
 type bpfMaps struct {
-	AddrBindMap     *ebpf.Map `ebpf:"addrBind_map"`
-	AddrConnectMap  *ebpf.Map `ebpf:"addrConnect_map"`
-	AddrRecvMap     *ebpf.Map `ebpf:"addrRecv_map"`
-	AddrSendMap     *ebpf.Map `ebpf:"addrSend_map"`
-	ConnInfoMap     *ebpf.Map `ebpf:"conn_info_map"`
-	ConnectFdMap    *ebpf.Map `ebpf:"connect_fd_map"`
-	FdStateMap      *ebpf.Map `ebpf:"fd_state_map"`
-	MmsgRecvMap     *ebpf.Map `ebpf:"mmsgRecv_map"`
-	MmsgSendMap     *ebpf.Map `ebpf:"mmsgSend_map"`
-	MsgRecvMap      *ebpf.Map `ebpf:"msgRecv_map"`
-	MsgSendMap      *ebpf.Map `ebpf:"msgSend_map"`
-	TlsChunkScratch *ebpf.Map `ebpf:"tls_chunk_scratch"`
-	TlsConfigMap    *ebpf.Map `ebpf:"tls_config_map"`
-	TlsDoneMap      *ebpf.Map `ebpf:"tls_done_map"`
-	TlsEvents       *ebpf.Map `ebpf:"tls_events"`
-	TlsPortsMap     *ebpf.Map `ebpf:"tls_ports_map"`
-	TlsSeqMap       *ebpf.Map `ebpf:"tls_seq_map"`
-	TraceEvents     *ebpf.Map `ebpf:"trace_events"`
-	WriteArgsMap    *ebpf.Map `ebpf:"write_args_map"`
+	AddrBindMap      *ebpf.Map `ebpf:"addrBind_map"`
+	AddrConnectMap   *ebpf.Map `ebpf:"addrConnect_map"`
+	AddrRecvMap      *ebpf.Map `ebpf:"addrRecv_map"`
+	AddrSendMap      *ebpf.Map `ebpf:"addrSend_map"`
+	ConnInfoMap      *ebpf.Map `ebpf:"conn_info_map"`
+	ConnectFdMap     *ebpf.Map `ebpf:"connect_fd_map"`
+	FdStateMap       *ebpf.Map `ebpf:"fd_state_map"`
+	MmsgRecvMap      *ebpf.Map `ebpf:"mmsgRecv_map"`
+	MmsgSendMap      *ebpf.Map `ebpf:"mmsgSend_map"`
+	MsgRecvMap       *ebpf.Map `ebpf:"msgRecv_map"`
+	MsgSendMap       *ebpf.Map `ebpf:"msgSend_map"`
+	TcpCalls         *ebpf.Map `ebpf:"tcp_calls"`
+	TcpMetricDrops   *ebpf.Map `ebpf:"tcp_metric_drops"`
+	TcpMetricEvents  *ebpf.Map `ebpf:"tcp_metric_events"`
+	TcpMetricsConfig *ebpf.Map `ebpf:"tcp_metrics_config"`
+	TcpPending       *ebpf.Map `ebpf:"tcp_pending"`
+	TlsChunkScratch  *ebpf.Map `ebpf:"tls_chunk_scratch"`
+	TlsConfigMap     *ebpf.Map `ebpf:"tls_config_map"`
+	TlsDoneMap       *ebpf.Map `ebpf:"tls_done_map"`
+	TlsEvents        *ebpf.Map `ebpf:"tls_events"`
+	TlsPortsMap      *ebpf.Map `ebpf:"tls_ports_map"`
+	TlsSeqMap        *ebpf.Map `ebpf:"tls_seq_map"`
+	TraceEvents      *ebpf.Map `ebpf:"trace_events"`
+	WriteArgsMap     *ebpf.Map `ebpf:"write_args_map"`
 }
 
 func (m *bpfMaps) Close() error {
@@ -266,6 +294,11 @@ func (m *bpfMaps) Close() error {
 		m.MmsgSendMap,
 		m.MsgRecvMap,
 		m.MsgSendMap,
+		m.TcpCalls,
+		m.TcpMetricDrops,
+		m.TcpMetricEvents,
+		m.TcpMetricsConfig,
+		m.TcpPending,
 		m.TlsChunkScratch,
 		m.TlsConfigMap,
 		m.TlsDoneMap,
@@ -288,32 +321,33 @@ type bpfVariables struct {
 //
 // It can be passed to loadBpfObjects or ebpf.CollectionSpec.LoadAndAssign.
 type bpfPrograms struct {
-	TraceAccept4Enter  *ebpf.Program `ebpf:"trace_accept4_enter"`
-	TraceAccept4Exit   *ebpf.Program `ebpf:"trace_accept4_exit"`
-	TraceAcceptEnter   *ebpf.Program `ebpf:"trace_accept_enter"`
-	TraceAcceptExit    *ebpf.Program `ebpf:"trace_accept_exit"`
-	TraceBindEnter     *ebpf.Program `ebpf:"trace_bind_enter"`
-	TraceBindExit      *ebpf.Program `ebpf:"trace_bind_exit"`
-	TraceCloseEnter    *ebpf.Program `ebpf:"trace_close_enter"`
-	TraceConnectEnter  *ebpf.Program `ebpf:"trace_connect_enter"`
-	TraceConnectExit   *ebpf.Program `ebpf:"trace_connect_exit"`
-	TraceNetDevQueue   *ebpf.Program `ebpf:"trace_net_dev_queue"`
-	TraceReadEnter     *ebpf.Program `ebpf:"trace_read_enter"`
-	TraceReadExit      *ebpf.Program `ebpf:"trace_read_exit"`
-	TraceRecvfromEnter *ebpf.Program `ebpf:"trace_recvfrom_enter"`
-	TraceRecvfromExit  *ebpf.Program `ebpf:"trace_recvfrom_exit"`
-	TraceRecvmmsgEnter *ebpf.Program `ebpf:"trace_recvmmsg_enter"`
-	TraceRecvmmsgExit  *ebpf.Program `ebpf:"trace_recvmmsg_exit"`
-	TraceRecvmsgEnter  *ebpf.Program `ebpf:"trace_recvmsg_enter"`
-	TraceRecvmsgExit   *ebpf.Program `ebpf:"trace_recvmsg_exit"`
-	TraceSendmmsgEnter *ebpf.Program `ebpf:"trace_sendmmsg_enter"`
-	TraceSendmmsgExit  *ebpf.Program `ebpf:"trace_sendmmsg_exit"`
-	TraceSendmsgEnter  *ebpf.Program `ebpf:"trace_sendmsg_enter"`
-	TraceSendmsgExit   *ebpf.Program `ebpf:"trace_sendmsg_exit"`
-	TraceSendtoEnter   *ebpf.Program `ebpf:"trace_sendto_enter"`
-	TraceSendtoExit    *ebpf.Program `ebpf:"trace_sendto_exit"`
-	TraceWriteEnter    *ebpf.Program `ebpf:"trace_write_enter"`
-	TraceWriteExit     *ebpf.Program `ebpf:"trace_write_exit"`
+	TraceAccept4Enter   *ebpf.Program `ebpf:"trace_accept4_enter"`
+	TraceAccept4Exit    *ebpf.Program `ebpf:"trace_accept4_exit"`
+	TraceAcceptEnter    *ebpf.Program `ebpf:"trace_accept_enter"`
+	TraceAcceptExit     *ebpf.Program `ebpf:"trace_accept_exit"`
+	TraceBindEnter      *ebpf.Program `ebpf:"trace_bind_enter"`
+	TraceBindExit       *ebpf.Program `ebpf:"trace_bind_exit"`
+	TraceCloseEnter     *ebpf.Program `ebpf:"trace_close_enter"`
+	TraceConnectEnter   *ebpf.Program `ebpf:"trace_connect_enter"`
+	TraceConnectExit    *ebpf.Program `ebpf:"trace_connect_exit"`
+	TraceNetDevQueue    *ebpf.Program `ebpf:"trace_net_dev_queue"`
+	TraceReadEnter      *ebpf.Program `ebpf:"trace_read_enter"`
+	TraceReadExit       *ebpf.Program `ebpf:"trace_read_exit"`
+	TraceRecvfromEnter  *ebpf.Program `ebpf:"trace_recvfrom_enter"`
+	TraceRecvfromExit   *ebpf.Program `ebpf:"trace_recvfrom_exit"`
+	TraceRecvmmsgEnter  *ebpf.Program `ebpf:"trace_recvmmsg_enter"`
+	TraceRecvmmsgExit   *ebpf.Program `ebpf:"trace_recvmmsg_exit"`
+	TraceRecvmsgEnter   *ebpf.Program `ebpf:"trace_recvmsg_enter"`
+	TraceRecvmsgExit    *ebpf.Program `ebpf:"trace_recvmsg_exit"`
+	TraceSendmmsgEnter  *ebpf.Program `ebpf:"trace_sendmmsg_enter"`
+	TraceSendmmsgExit   *ebpf.Program `ebpf:"trace_sendmmsg_exit"`
+	TraceSendmsgEnter   *ebpf.Program `ebpf:"trace_sendmsg_enter"`
+	TraceSendmsgExit    *ebpf.Program `ebpf:"trace_sendmsg_exit"`
+	TraceSendtoEnter    *ebpf.Program `ebpf:"trace_sendto_enter"`
+	TraceSendtoExit     *ebpf.Program `ebpf:"trace_sendto_exit"`
+	TraceTcpMetricState *ebpf.Program `ebpf:"trace_tcp_metric_state"`
+	TraceWriteEnter     *ebpf.Program `ebpf:"trace_write_enter"`
+	TraceWriteExit      *ebpf.Program `ebpf:"trace_write_exit"`
 }
 
 func (p *bpfPrograms) Close() error {
@@ -342,6 +376,7 @@ func (p *bpfPrograms) Close() error {
 		p.TraceSendmsgExit,
 		p.TraceSendtoEnter,
 		p.TraceSendtoExit,
+		p.TraceTcpMetricState,
 		p.TraceWriteEnter,
 		p.TraceWriteExit,
 	)

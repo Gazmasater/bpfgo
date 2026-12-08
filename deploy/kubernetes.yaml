@@ -1,0 +1,161 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bpfgo
+  namespace: go-lab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: bpfgo-metadata
+  namespace: go-lab
+rules:
+  - apiGroups: [""]
+    resources: [pods, services]
+    verbs: [list]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bpfgo-metadata
+  namespace: go-lab
+subjects:
+  - kind: ServiceAccount
+    name: bpfgo
+    namespace: go-lab
+roleRef:
+  kind: Role
+  name: bpfgo-metadata
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: go-lab-bpfgo-node
+rules:
+  - apiGroups: [""]
+    resources: [nodes]
+    resourceNames: [go-lab-control-plane]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: go-lab-bpfgo-node
+subjects:
+  - kind: ServiceAccount
+    name: bpfgo
+    namespace: go-lab
+roleRef:
+  kind: ClusterRole
+  name: go-lab-bpfgo-node
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: bpfgo
+  namespace: go-lab
+spec:
+  selector:
+    matchLabels:
+      app: bpfgo
+  template:
+    metadata:
+      labels:
+        app: bpfgo
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9464"
+        prometheus.io/path: /metrics
+    spec:
+      serviceAccountName: bpfgo
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: monitor
+          image: bpfgo:stage4
+          imagePullPolicy: IfNotPresent
+          args:
+            - -kubernetes=true
+            - -kubeNamespace=go-lab
+            - -cgroupRoot=/host-cgroup
+            - -metricsAddr=:9464
+            - -groupsConfig=/etc/bpfgo/groups.json
+            - -sni=false
+            - -resolve=false
+            - -l3=false
+            - -rw=false
+            - -mmsg=false
+            - -json=true
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: GOMEMLIMIT
+              value: 192MiB
+          securityContext:
+            runAsUser: 0
+            privileged: true
+            readOnlyRootFilesystem: true
+          ports:
+            - name: metrics
+              containerPort: 9464
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: metrics
+            periodSeconds: 5
+          volumeMounts:
+            - name: groups
+              mountPath: /etc/bpfgo
+              readOnly: true
+            - name: tracing
+              mountPath: /sys/kernel/tracing
+              readOnly: true
+            - name: btf
+              mountPath: /sys/kernel/btf
+              readOnly: true
+            - name: cgroup
+              mountPath: /host-cgroup
+              readOnly: true
+      volumes:
+        - name: groups
+          configMap:
+            name: bpfgo-groups
+        - name: tracing
+          hostPath:
+            path: /sys/kernel/tracing
+            type: Directory
+        - name: btf
+          hostPath:
+            path: /sys/kernel/btf
+            type: Directory
+        - name: cgroup
+          hostPath:
+            path: /sys/fs/cgroup
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bpfgo
+  namespace: go-lab
+spec:
+  selector:
+    app: bpfgo
+  ports:
+    - name: metrics
+      port: 9464
+      targetPort: metrics

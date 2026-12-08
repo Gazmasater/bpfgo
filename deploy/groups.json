@@ -1,0 +1,23 @@
+{
+  "window_seconds": 30,
+  "confirm_windows": 2,
+  "min_samples": 20,
+  "min_orbit_events": 60,
+  "relative_threshold": 0.5,
+  "mad_multiplier": 3.5,
+  "rate_floor_per_second": 1.0,
+  "latency_floor_ms": 1.0,
+  "error_ratio_floor": 0.05,
+  "common_limits": {"connect_mean_ms": 20.0, "error_ratio": 0.1},
+  "groups": [{
+    "name": "api",
+    "namespace": "go-lab",
+    "selector": {"app": "api"},
+    "replicas": 3,
+    "generators": [[1, 0, 2], [0, 2, 1]],
+    "dependencies": [
+      {"service": "api", "direction": "inbound"},
+      {"service": "postgres", "direction": "outbound"}
+    ]
+  }]
+}

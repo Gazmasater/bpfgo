@@ -1,0 +1,1 @@
+{"purpose":"Native execution validation after numeric UID lookup failure; application and PostgreSQL binaries unchanged","jobs":[{"name":"smoke-linux-2","environment":"linux","pods":1,"pg_cpu":1,"warm":"sql_all","rates":[20],"duration":30}]}

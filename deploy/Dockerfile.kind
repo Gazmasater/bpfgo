@@ -1,0 +1,4 @@
+FROM scratch
+COPY bin/bpfgo-linux /bpfgo
+EXPOSE 9464
+ENTRYPOINT ["/bpfgo"]

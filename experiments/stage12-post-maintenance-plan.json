@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-06T03:29:02.936428+00:00",
+  "purpose": "Automatic Ubuntu upgrades began at 03:09 UTC after all original holds. Add a contemporaneous default-resource reference in each platform before interpreting future lifetime/CPU controls. This does not replace any earlier result.",
+  "jobs": [
+    {
+      "name": "post-maintenance-docker-default-1800",
+      "environment": "docker",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "post_maintenance_reference"
+    },
+    {
+      "name": "post-maintenance-kubernetes-default-1800",
+      "environment": "kubernetes",
+      "pods": 30,
+      "pg_cpu": 0.25,
+      "warm": "sql_all",
+      "rates": [
+        14.5
+      ],
+      "duration": 1800,
+      "study": "post_maintenance_reference"
+    }
+  ]
+}

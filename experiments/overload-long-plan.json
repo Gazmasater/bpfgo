@@ -1,0 +1,46 @@
+{
+  "pods": 30,
+  "repeats": 3,
+  "max_open": 4,
+  "max_idle_variants": [
+    0,
+    4
+  ],
+  "rates_per_pod": [
+    1,
+    3,
+    6,
+    10,
+    10,
+    10
+  ],
+  "step_seconds": 30,
+  "sample_seconds": 4,
+  "seed": 20261213,
+  "thresholds": {
+    "confirm_windows": 2,
+    "pool_wait_seconds_per_request": 0.02,
+    "acquire_seconds": 0.1,
+    "sql_roundtrip_seconds": 0.05,
+    "tcp_connect_ms": 20,
+    "tcp_error_fraction": 0.02,
+    "pg_cpu_cores": 0.75,
+    "pg_throttled_fraction": 0.1,
+    "pg_connection_fraction": 0.8,
+    "min_tcp_samples": 10
+  },
+  "evaluation": {
+    "min_lead_seconds": 5,
+    "horizon_seconds": 60,
+    "primary": "First client HTTP 503 per run. A warning episode begins at false-to-true; persistent warnings do not renew the forecast. Useful prediction requires lead in [5,60] seconds.",
+    "false_alarm": "A pre-failure episode with no 503 in the next 60 seconds is false for this horizon, only if the full horizon has observed client traffic. Late episodes and end-censored horizons are separate.",
+    "clock": "Use emission time, interpolated start/end node clock offsets, and conservative uncertainty bounds. Ambiguous boundaries are unscorable.",
+    "quality": "Record missing telemetry, scheduler drops, transport errors, Pod changes. Runs with more than 1% scheduler drops are not valid offered-load repetitions.",
+    "no_retuning": "Thresholds copied unchanged from stage 7. HTTP outcomes never enter the online rule."
+  },
+  "telemetry": "DBStats wait includes readiness traffic. Acquire includes pool and physical connection/auth. SQL roundtrip is not server-only execution. Active TCP comes from procfs, not eBPF.",
+  "stage": 8,
+  "restart_each_case": true,
+  "workers_per_pod": 32,
+  "drain_seconds": 4
+}

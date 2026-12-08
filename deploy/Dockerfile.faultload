@@ -1,0 +1,4 @@
+FROM scratch
+COPY bin/stage9/bpfgo-faultload /bpfgo-faultload
+USER 65532:65532
+ENTRYPOINT ["/bpfgo-faultload"]

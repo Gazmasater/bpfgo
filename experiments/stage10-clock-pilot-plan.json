@@ -1,0 +1,43 @@
+{
+  "stage": 10,
+  "role": "monotonic-pilot",
+  "seed": 20261225,
+  "calibration_repeats": 1,
+  "test_repeats": 0,
+  "scenarios": [
+    "sql",
+    "tcp"
+  ],
+  "amplitudes_ms": [
+    300
+  ],
+  "pods": 3,
+  "max_open": 4,
+  "max_idle": 4,
+  "rate_per_pod": 8,
+  "sample_seconds": 1,
+  "baseline_seconds": 10,
+  "pulse_seconds": 12,
+  "recovery_seconds": 12,
+  "start_delay_seconds": 8,
+  "drain_seconds": 4,
+  "workers_per_pod": 16,
+  "monitor_image": "bpfgo:stage9",
+  "driver_image": "bpfgo-faultload:stage9",
+  "api_image": "go-lab:stage10",
+  "lease_seconds": 60,
+  "degradation_p95_ms": 200,
+  "forecast_horizon_seconds": 10,
+  "baseline_windows": 5,
+  "confirmation_windows": 2,
+  "minimum_effect_ms": {
+    "acquire_ms": 5,
+    "server_ms": 5,
+    "rtt_ms": 5
+  },
+  "prediction_model": "project measured residual onto calibrated susceptibility; extrapolate inferred forcing from four past windows; no intervention markers",
+  "response_plateau_fraction": 0.5,
+  "relaxation_band_fraction": 0.1,
+  "bootstrap_repeats": 2000,
+  "notes": "Whole-run split; calibration precedes held-out collection. Random case and amplitude order. At least five held-out runs per scenario. No ML. Raw stage9 health validity unchanged."
+}

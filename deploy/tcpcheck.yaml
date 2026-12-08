@@ -1,0 +1,52 @@
+# Optional validation fixture. targetPort is deliberately closed; PostgreSQL's
+# real service/port and the application's configuration remain unchanged.
+apiVersion: v1
+kind: Service
+metadata:
+  name: tcp-refused
+  namespace: go-lab
+spec:
+  selector:
+    app: postgres
+  ports:
+    - name: refused
+      port: 5433
+      targetPort: 65432
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tcpcheck
+  namespace: go-lab
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 90
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: tcpcheck
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: tcpcheck
+          image: bpfgo-tcpcheck:stage2
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
